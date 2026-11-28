@@ -60,7 +60,14 @@ the tag immutable.
 
 1. Bump `version` in `pyproject.toml` and merge that to `main`.
 2. Tag the merge commit `vMAJOR.MINOR.PATCH` and push the tag.
-3. Publish it: `gh release create vMAJOR.MINOR.PATCH --verify-tag`.
+3. In `notes.md`, put the command below under an Install heading. Replace
+   `<tag>` with the exact tag, including its `v` prefix.
+
+   ```sh
+   python3 -m pip install "d1-copy @ git+https://github.com/curlewlabs-com/d1-copy@<tag>"
+   ```
+
+4. Publish with `gh release create vMAJOR.MINOR.PATCH --verify-tag --notes-file notes.md`.
 
 ## License
 
